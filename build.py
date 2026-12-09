@@ -26,7 +26,7 @@ STREET, CITY, REGION, ZIP = "5600 Roswell Road, Building C", "Sandy Springs", "G
 # Add your profile URLs here when ready (Google Business Profile, LinkedIn, Facebook...).
 # The footer social icons and the "sameAs" structured data use this list.
 SOCIAL = {
-    "LinkedIn": "https://www.linkedin.com/in/sumit-k-628a6419/",
+    "LinkedIn": "https://www.linkedin.com/in/sumitkukreja/",
     "Facebook": "https://www.facebook.com/profile.php?id=61596784694242",
     "Instagram": "https://www.instagram.com/crestlinetax/",
     "X": "https://x.com/crestlinetax",
