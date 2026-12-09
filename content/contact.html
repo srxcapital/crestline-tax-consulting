@@ -1,0 +1,79 @@
+<!--meta {
+  "path": "/contact/",
+  "nav": "contact",
+  "crumb": "Contact",
+  "priority": "0.8",
+  "title": "Contact Crestline Tax & Accounting | Sandy Springs, GA",
+  "description": "Contact Crestline Tax & Accounting at 5600 Roswell Road, Sandy Springs, GA. Call (804) 301-4498, email us, or book a tax consultation online."
+} -->
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumbs}}
+    <div class="section-kicker">Contact</div>
+    <h1>Contact Crestline Tax &amp; Accounting</h1>
+    <p class="lead">The fastest way to get started is to book a consultation online. You can also call, email or send us a message below.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <div class="contact-cards">
+        <div class="side-card dark">
+          <h3>Book a consultation</h3>
+          <p>Choose a time that works for you.</p>
+          {{book}}
+        </div>
+        <div class="side-card contact-card">
+          {{svg_phone}}
+          <div><strong>Phone</strong>{{phone}}</div>
+        </div>
+        <div class="side-card contact-card">
+          {{svg_mail}}
+          <div><strong>Email</strong>{{email}}</div>
+        </div>
+        <div class="side-card contact-card">
+          {{svg_pin}}
+          <div><strong>Office</strong>5600 Roswell Road, Building C<br />Sandy Springs, GA 30342<br />
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=5600+Roswell+Road+Building+C+Sandy+Springs+GA+30342" target="_blank" rel="noopener">Get directions</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title" style="font-size:26px">Send us a message</h2>
+      <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden-field"><label>Leave this empty: <input name="company-website" /></label></p>
+        <div class="form-row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="f-service">I'm interested in</label>
+            <select id="f-service" name="service">
+              <option>Tax preparation</option>
+              <option>Tax planning</option>
+              <option>Business tax services</option>
+              <option>Bookkeeping &amp; accounting</option>
+              <option>Business formation / S-Corp</option>
+              <option>Cost segregation</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-fine">Please don't include Social Security numbers or other sensitive tax details in this form. We'll collect documents securely once we start working together.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" style="padding-top:0;background:#fff">
+  <div class="container">
+    <iframe class="map-embed" title="Map to Crestline Tax &amp; Accounting" loading="lazy"
+      src="https://maps.google.com/maps?q=5600%20Roswell%20Road%20Building%20C%2C%20Sandy%20Springs%2C%20GA%2030342&amp;z=15&amp;output=embed"></iframe>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+# Netlify builds the site from content/ + static/ with build.py (Python standard library only)
+[build]
+  command = "python3 build.py"
+  publish = "public"
