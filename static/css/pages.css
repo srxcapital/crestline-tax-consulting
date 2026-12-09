@@ -318,3 +318,30 @@ a.service-card:hover {
   .card-grid, .tile-grid, .form-row { grid-template-columns: 1fr; }
   .page-hero .lead { font-size: 16.5px; }
 }
+
+/* ----- Social buttons (footer) and badges (Contact page) ----- */
+.social-ico {
+  width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; color: #fff;
+}
+.social-ico svg { width: 21px; height: 21px; margin: 0; color: #fff; }
+.social-instagram .social-ico, .social-ico.social-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.social-x .social-ico, .social-ico.social-x { background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.social-x .social-ico svg, .social-ico.social-x svg { width: 18px; height: 18px; }
+.footer-follow .socials { flex-direction: column; gap: 10px; align-items: flex-start; }
+.socials a.social-btn {
+  width: auto; height: auto; min-width: 210px; border-radius: 14px; justify-content: flex-start;
+  display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px;
+  background: #fff; border: 1px solid #dfe6ee; box-shadow: 0 2px 8px rgba(21,35,59,.06);
+  color: var(--navy); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.socials a.social-btn:hover { background: #fff; border-color: #b9c7d6; box-shadow: 0 6px 16px rgba(21,35,59,.12); transform: translateY(-2px); }
+.socials a.social-btn svg { width: 21px; height: 21px; }
+.socials a.social-x svg { width: 18px; height: 18px; }
+.social-txt { display: flex; flex-direction: column; text-align: left; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--navy); }
+.social-txt small { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 13px; color: #5c6578; }
+.contact-card .social-ico { margin-top: 0; }
+.contact-card .social-ico svg { width: 21px; height: 21px; color: #fff; margin-top: 0; }
+@media (max-width: 1024px) { .footer-follow .socials { align-items: center; } }

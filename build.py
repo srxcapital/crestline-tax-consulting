@@ -29,6 +29,7 @@ SOCIAL = {
     # "LinkedIn": "https://www.linkedin.com/company/...",
     # "Facebook": "https://www.facebook.com/...",
     "Instagram": "https://www.instagram.com/crestlinetax/",
+    "X": "https://x.com/crestlinetax",
 }
 
 SERVICES = [  # (url slug, menu label)
@@ -55,7 +56,8 @@ ICON = {
 SOCIAL_SVG = {
     "Facebook": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>',
     "LinkedIn": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9H3.5v12h3V9zM5 3.5A1.75 1.75 0 105 7a1.75 1.75 0 000-3.5zM21 15.5c0-2.5-.5-4.5-3.5-4.5-1.4 0-2.3.7-2.7 1.3h-.1V9h-3v12h3v-6.3c0-1.7.4-3.2 2.4-3.2s2 1.8 2 3.3V21h3v-5.5z"/></svg>',
-    "Instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    "X": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    "Instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
 }
 
 
@@ -109,12 +111,23 @@ def header(nav):
 </header>"""
 
 
+def social_button(name, url):
+    """Brand-colored button: icon badge + network name + @handle."""
+    handle = "@" + url.rstrip("/").rsplit("/", 1)[-1]
+    return (f'<a class="social-btn social-{name.lower()}" href="{url}" target="_blank" rel="noopener" '
+            f'aria-label="{name} {handle}"><span class="social-ico" aria-hidden="true">{SOCIAL_SVG.get(name, "")}</span>'
+            f'<span class="social-txt">{name}<small>{handle}</small></span></a>')
+
+
+def social_badge(name):
+    return f'<span class="social-ico social-{name.lower()}" aria-hidden="true">{SOCIAL_SVG[name]}</span>'
+
+
 def footer():
     svc_links = "".join(f'<a href="/services/{s}/">{html.escape(l)}</a>' for s, l in SERVICES)
     socials = ""
     if SOCIAL:
-        icons = "".join(f'<a href="{u}" aria-label="{n}" target="_blank" rel="noopener">{SOCIAL_SVG.get(n, n)}</a>'
-                        for n, u in SOCIAL.items())
+        icons = "".join(social_button(n, u) for n, u in SOCIAL.items())
         socials = f'<div class="footer-follow"><h4>Follow Us</h4><div class="socials">{icons}</div></div>'
     year = datetime.date.today().year
     return f"""<footer>
@@ -259,7 +272,7 @@ def render(meta, body):
                 .replace("{{email}}", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
                 .replace("{{booking_url}}", BOOKING)
                 .replace("{{svg_cal}}", svg("cal")).replace("{{svg_list}}", svg("list"))
-                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", SOCIAL_SVG["Instagram"].replace("<svg ", '<svg aria-hidden="true" ', 1))
+                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", social_badge("Instagram")).replace("{{svg_x}}", social_badge("X"))
                 .replace("{{svg_pin}}", svg("pin")))
 
     faq = faq_schema(body)
