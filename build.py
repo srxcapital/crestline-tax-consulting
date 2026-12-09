@@ -27,7 +27,7 @@ STREET, CITY, REGION, ZIP = "5600 Roswell Road, Building C", "Sandy Springs", "G
 # The footer social icons and the "sameAs" structured data use this list.
 SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/sumit-k-628a6419/",
-    # "Facebook": "https://www.facebook.com/...",
+    "Facebook": "https://www.facebook.com/profile.php?id=61596784694242",
     "Instagram": "https://www.instagram.com/crestlinetax/",
     "X": "https://x.com/crestlinetax",
 }
@@ -111,12 +111,12 @@ def header(nav):
 </header>"""
 
 
-SOCIAL_LABEL = {"LinkedIn": "Sumit Kukreja"}  # shown instead of an @handle
+SOCIAL_LABEL = {"LinkedIn": "Sumit Kukreja", "Facebook": "Crestline Tax & Accounting"}  # shown instead of an @handle
 
 
 def social_button(name, url):
     """Brand-colored button: icon badge + network name + @handle."""
-    handle = SOCIAL_LABEL.get(name) or "@" + url.rstrip("/").rsplit("/", 1)[-1]
+    handle = html.escape(SOCIAL_LABEL.get(name) or "@" + url.rstrip("/").rsplit("/", 1)[-1])
     return (f'<a class="social-btn social-{name.lower()}" href="{url}" target="_blank" rel="noopener" '
             f'aria-label="{name} {handle}"><span class="social-ico" aria-hidden="true">{SOCIAL_SVG.get(name, "")}</span>'
             f'<span class="social-txt">{name}<small>{handle}</small></span></a>')
@@ -275,7 +275,7 @@ def render(meta, body):
                 .replace("{{email}}", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
                 .replace("{{booking_url}}", BOOKING)
                 .replace("{{svg_cal}}", svg("cal")).replace("{{svg_list}}", svg("list"))
-                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", social_badge("Instagram")).replace("{{svg_x}}", social_badge("X")).replace("{{svg_linkedin}}", social_badge("LinkedIn"))
+                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", social_badge("Instagram")).replace("{{svg_x}}", social_badge("X")).replace("{{svg_linkedin}}", social_badge("LinkedIn")).replace("{{svg_facebook}}", social_badge("Facebook"))
                 .replace("{{svg_pin}}", svg("pin")))
 
     faq = faq_schema(body)
