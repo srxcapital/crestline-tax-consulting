@@ -28,7 +28,7 @@ STREET, CITY, REGION, ZIP = "5600 Roswell Road, Building C", "Sandy Springs", "G
 SOCIAL = {
     # "LinkedIn": "https://www.linkedin.com/company/...",
     # "Facebook": "https://www.facebook.com/...",
-    # "Instagram": "https://www.instagram.com/...",
+    "Instagram": "https://www.instagram.com/crestlinetax/",
 }
 
 SERVICES = [  # (url slug, menu label)
@@ -259,7 +259,7 @@ def render(meta, body):
                 .replace("{{email}}", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
                 .replace("{{booking_url}}", BOOKING)
                 .replace("{{svg_cal}}", svg("cal")).replace("{{svg_list}}", svg("list"))
-                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail"))
+                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", SOCIAL_SVG["Instagram"].replace("<svg ", '<svg aria-hidden="true" ', 1))
                 .replace("{{svg_pin}}", svg("pin")))
 
     faq = faq_schema(body)
