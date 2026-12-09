@@ -345,3 +345,4 @@ a.service-card:hover {
 .contact-card .social-ico { margin-top: 0; }
 .contact-card .social-ico svg { width: 21px; height: 21px; color: #fff; margin-top: 0; }
 @media (max-width: 1024px) { .footer-follow .socials { align-items: center; } }
+.social-linkedin .social-ico, .social-ico.social-linkedin { background: #0a66c2; }
