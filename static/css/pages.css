@@ -355,3 +355,8 @@ a.service-card:hover {
 .bio-primary { background: #5fae69; color: #fff; }
 .bio-new { border: 2px solid #7fcf89; }
 .bio-badge { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #4f9e5a; margin-bottom: 4px; }
+
+/* Vertical explainer video (service pages) */
+.video-card { margin: 8px 0 36px; }
+.video-vertical { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #0d2440; box-shadow: 0 14px 34px rgba(13, 36, 64, .2); }
+.video-card figcaption { margin-top: 12px; max-width: 520px; font-size: 15px; line-height: 1.5; color: var(--muted); }

@@ -240,6 +240,12 @@ def render(meta, body):
                       "url": url, "provider": {"@id": f"{SITE}/#business"},
                       "areaServed": {"@type": "Country", "name": "United States"},
                       "description": meta["description"]})
+    if meta.get("video"):
+        v = meta["video"]
+        graph.append({"@type": "VideoObject", "name": v["name"], "description": v["description"],
+                      "thumbnailUrl": SITE + v["thumbnail"], "contentUrl": SITE + v["src"],
+                      "uploadDate": v["uploadDate"], "duration": v["duration"],
+                      "publisher": {"@id": f"{SITE}/#business"}})
     if meta.get("article"):
         graph.append({"@type": "Article", "headline": meta["h1"], "description": meta["description"],
                       "datePublished": meta["date"], "dateModified": meta.get("updated", meta["date"]),
