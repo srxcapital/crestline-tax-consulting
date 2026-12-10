@@ -68,8 +68,18 @@
 }
 .hero2-cta:hover { background: #357a41; }
 .hero2-cta svg { width: 20px; height: 20px; }
-.hero2-phone { color: rgba(255,255,255,.8); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
-.hero2-phone:hover { color: #fff; }
+.hero2-phone {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 14px 26px;
+  border: 1.5px solid rgba(255,255,255,.55); border-radius: 8px; color: #fff;
+  font-size: 18px; font-weight: 600; white-space: nowrap; background: rgba(255,255,255,.04);
+  transition: background .2s, border-color .2s;
+}
+.hero2-phone svg { width: 19px; height: 19px; color: #7fcf89; flex: none; }
+.hero2-phone:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+@media (max-width: 640px) {
+  .hero2-buttons { gap: 12px; }
+  .hero2-cta, .hero2-phone { flex: 1 1 100%; justify-content: center; }
+}
 .hero2-photo { align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; }
 .hero2-photo img {
   width: 100%; max-width: 560px; height: auto;
