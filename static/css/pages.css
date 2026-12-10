@@ -329,19 +329,15 @@ a.service-card:hover {
 .social-x .social-ico, .social-ico.social-x { background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .social-x .social-ico svg, .social-ico.social-x svg { width: 18px; height: 18px; }
 .social-facebook .social-ico, .social-ico.social-facebook { background: #1877f2; }
-.footer-follow .socials { flex-direction: column; gap: 10px; align-items: flex-start; }
+.footer-follow .socials { flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center; }
 .socials a.social-btn {
-  width: auto; height: auto; min-width: 210px; border-radius: 14px; justify-content: flex-start;
-  display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px;
-  background: #fff; border: 1px solid #dfe6ee; box-shadow: 0 2px 8px rgba(21,35,59,.06);
-  color: var(--navy); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s;
+  width: auto; height: auto; padding: 0; border-radius: 11px; background: none;
+  display: inline-flex; text-decoration: none; transition: transform .2s, box-shadow .2s;
 }
-.socials a.social-btn:hover { background: #fff; border-color: #b9c7d6; box-shadow: 0 6px 16px rgba(21,35,59,.12); transform: translateY(-2px); }
+.socials a.social-btn:hover { background: none; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(21,35,59,.18); }
 .socials a.social-btn svg { width: 21px; height: 21px; }
 .socials a.social-x svg { width: 18px; height: 18px; }
-.social-txt { display: flex; flex-direction: column; text-align: left; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--navy); }
-.social-txt small { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 13px; color: #5c6578; }
 .contact-card .social-ico { margin-top: 0; }
 .contact-card .social-ico svg { width: 21px; height: 21px; color: #fff; margin-top: 0; }
-@media (max-width: 1024px) { .footer-follow .socials { align-items: center; } }
+@media (max-width: 1024px) { .footer-follow .socials { justify-content: center; } }
 .social-linkedin .social-ico, .social-ico.social-linkedin { background: #0a66c2; }

@@ -115,11 +115,10 @@ SOCIAL_LABEL = {"LinkedIn": "Sumit Kukreja", "Facebook": "Crestline Tax & Accoun
 
 
 def social_button(name, url):
-    """Brand-colored button: icon badge + network name + @handle."""
+    """Brand-colored logo button; the network name and handle are kept for screen readers."""
     handle = html.escape(SOCIAL_LABEL.get(name) or "@" + url.rstrip("/").rsplit("/", 1)[-1])
     return (f'<a class="social-btn social-{name.lower()}" href="{url}" target="_blank" rel="noopener" '
-            f'aria-label="{name} {handle}"><span class="social-ico" aria-hidden="true">{SOCIAL_SVG.get(name, "")}</span>'
-            f'<span class="social-txt">{name}<small>{handle}</small></span></a>')
+            f'aria-label="{name} {handle}" title="{name}"><span class="social-ico" aria-hidden="true">{SOCIAL_SVG.get(name, "")}</span></a>')
 
 
 def social_badge(name):
