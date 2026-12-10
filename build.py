@@ -177,7 +177,7 @@ def business_schema():
         "name": NAME,
         "url": f"{SITE}/",
         "logo": f"{SITE}/assets/images/crestline-logo.png",
-        "image": f"{SITE}/assets/images/og-image.jpg",
+        "image": f"{SITE}/assets/images/og-card.jpg",
         "description": "Tax preparation, tax planning, bookkeeping, business tax, S-Corp and cost "
                        "segregation services for individuals and businesses.",
         "telephone": PHONE_INTL,
@@ -234,7 +234,7 @@ def render(meta, body):
     if meta.get("article"):
         graph.append({"@type": "Article", "headline": meta["h1"], "description": meta["description"],
                       "datePublished": meta["date"], "dateModified": meta.get("updated", meta["date"]),
-                      "mainEntityOfPage": url, "image": f"{SITE}/assets/images/og-image.jpg",
+                      "mainEntityOfPage": url, "image": f"{SITE}/assets/images/og-card.jpg",
                       "author": {"@type": "Organization", "name": NAME, "url": f"{SITE}/"},
                       "publisher": {"@id": f"{SITE}/#business"}})
 
@@ -302,7 +302,7 @@ def render(meta, body):
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{SITE}/assets/images/og-image.jpg" />
+  <meta property="og:image" content="{SITE}/assets/images/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
