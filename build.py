@@ -274,7 +274,7 @@ def render(meta, body):
                 .replace("{{email}}", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
                 .replace("{{booking_url}}", BOOKING)
                 .replace("{{svg_cal}}", svg("cal")).replace("{{svg_list}}", svg("list"))
-                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", social_badge("Instagram")).replace("{{svg_x}}", social_badge("X")).replace("{{svg_linkedin}}", social_badge("LinkedIn")).replace("{{svg_facebook}}", social_badge("Facebook"))
+                .replace("{{svg_phone}}", svg("phone")).replace("{{svg_mail}}", svg("mail")).replace("{{svg_instagram}}", social_badge("Instagram")).replace("{{svg_x}}", social_badge("X")).replace("{{svg_linkedin}}", social_badge("LinkedIn")).replace("{{svg_facebook}}", social_badge("Facebook")).replace("{{social_row}}", "".join(social_button(n, u) for n, u in SOCIAL.items()))
                 .replace("{{svg_pin}}", svg("pin")))
 
     faq = faq_schema(body)
