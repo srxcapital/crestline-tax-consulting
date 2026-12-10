@@ -32,6 +32,8 @@ SOCIAL = {
     "X": "https://x.com/crestlinetax",
 }
 
+AREA_CITIES = ["Sandy Springs", "Atlanta", "Dunwoody", "Brookhaven", "Roswell", "Alpharetta", "Johns Creek", "Marietta"]
+
 SERVICES = [  # (url slug, menu label)
     ("tax-preparation", "Tax Preparation"),
     ("tax-planning", "Tax Planning"),
@@ -147,6 +149,7 @@ def footer():
         <a href="/about/">About Us</a>
         <a href="/services/">All Services</a>
         <a href="/resources/">Tax Resources</a>
+        <a href="/areas/">Areas We Serve</a>
         <a href="/contact/">Contact</a>
       </div>
       <div class="footer-col">
@@ -183,13 +186,20 @@ def business_schema():
         "email": EMAIL,
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY,
                     "addressRegion": REGION, "postalCode": ZIP, "addressCountry": "US"},
-        "areaServed": [{"@type": "City", "name": "Sandy Springs, GA"},
-                       {"@type": "City", "name": "Atlanta, GA"},
-                       {"@type": "Country", "name": "United States"}],
+        "geo": {"@type": "GeoCoordinates", "latitude": 33.9080598, "longitude": -84.3790928},
+        "hasMap": "https://www.google.com/maps?cid=2528175526781439753",
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00", "closes": "17:00"}],
+        "founder": {"@type": "Person", "name": "Sumit Kukreja", "jobTitle": "Founder",
+                    "sameAs": ["https://www.linkedin.com/in/sumitkukreja/"]},
+        "areaServed": [{"@type": "City", "name": f"{c}, GA"} for c in AREA_CITIES]
+                      + [{"@type": "Country", "name": "United States"}],
         "knowsAbout": [l for _, l in SERVICES],
     }
     if SOCIAL:
-        data["sameAs"] = list(SOCIAL.values())
+        data["sameAs"] = list(SOCIAL.values()) + ["https://www.google.com/maps?cid=2528175526781439753"]
     return data
 
 
