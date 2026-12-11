@@ -186,7 +186,7 @@ def business_schema():
         "email": EMAIL,
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY,
                     "addressRegion": REGION, "postalCode": ZIP, "addressCountry": "US"},
-        "geo": {"@type": "GeoCoordinates", "latitude": 33.9080598, "longitude": -84.3790928},
+        "geo": {"@type": "GeoCoordinates", "latitude": 33.907392, "longitude": -84.3791035},
         "hasMap": "https://www.google.com/maps?cid=2528175526781439753",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
