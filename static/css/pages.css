@@ -432,3 +432,8 @@ a.service-card:hover {
 .review-source { margin: 12px 0 0; }
 .review-source a { display: inline-block; padding: 6px 0; text-decoration: underline; }
 .review-more { margin-top: 26px; }
+
+/* Long reviews start shortened; the button shows the rest. */
+.review-grid, [data-review-grid] { align-items: start; }
+.review-text.is-short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
+.review-toggle { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }

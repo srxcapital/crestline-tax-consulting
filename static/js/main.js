@@ -203,7 +203,22 @@ if (reviewBox && "IntersectionObserver" in window) {
       if (isGoogle(r.photo)) head.append(make("img", { src: r.photo, alt: "", width: 44, height: 44, loading: "lazy", referrerPolicy: "no-referrer" }));
       head.append(who);
       const source = make("p", { className: "review-source" }, isGoogle(r.url) ? link(r.url, "Google Maps") : "Google Maps");
-      return make("article", { className: "review-card" }, head, stars(r.rating), make("p", { className: "review-text" }, r.text), source);
+      const text = make("p", { className: "review-text" }, r.text);
+      const body = [text];
+      if (r.text.length > 420) {
+        text.classList.add("is-short");
+        const more = make("button", { type: "button", className: "review-toggle" }, "Read full review");
+        more.setAttribute("aria-expanded", "false");
+        more.addEventListener("click", () => {
+          const short = text.classList.toggle("is-short");
+          more.textContent = short ? "Read full review" : "Show less";
+          more.setAttribute("aria-label", `${more.textContent}: ${r.author}`);
+          more.setAttribute("aria-expanded", String(!short));
+        });
+        more.setAttribute("aria-label", `Read full review: ${r.author}`);
+        body.push(more);
+      }
+      return make("article", { className: "review-card" }, head, stars(r.rating), ...body, source);
     }));
     if (isGoogle(data.url)) reviewBox.querySelector("[data-review-link]").href = data.url;
     reviewBox.hidden = false;
