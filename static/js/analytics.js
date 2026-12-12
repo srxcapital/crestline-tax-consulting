@@ -1,5 +1,5 @@
 // Google Analytics events for the actions that matter: bookings, calls, emails, form messages.
-// The page sets window.CRESTLINE_GA (from GA_ID in build.py). No visitor details are ever sent.
+// The Google tag comes from GA_ID in build.py. No form answers beyond the chosen service are sent.
 (() => {
   const send = (name, params) => {
     if (typeof window.gtag === "function") window.gtag("event", name, { transport_type: "beacon", ...params });
@@ -21,7 +21,7 @@
     if (/^mailto:/.test(href)) return "email_click";
     if (/google\.com\/maps/.test(href)) return /reviews/.test(href) ? "review_click" : "directions_click";
     if (/\.vcf($|\?)/.test(href)) return "save_contact_click";
-    if (/linkedin\.com|facebook\.com|instagram\.com|x\.com/.test(href)) return "social_click";
+    if (/^https?:\/\/([\w-]+\.)*(linkedin|facebook|instagram|x)\.com(\/|$)/.test(href)) return "social_click";
     return "";
   };
 
