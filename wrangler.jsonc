@@ -1,0 +1,19 @@
+{
+  // Cloudflare hosting for crestlinetax.com: static files from public/ plus the contact form.
+  "name": "crestline-tax",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "python3 build.py" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/contact/thanks/", "/assets/video/*"]
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "sumit@crestlinetax.com" }
+  ],
+  "observability": { "enabled": true }
+}

@@ -2,3 +2,9 @@
   Content-Type: text/vcard
   Content-Disposition: inline
   X-Content-Type-Options: nosniff
+
+/*
+  Strict-Transport-Security: max-age=31536000
+
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
