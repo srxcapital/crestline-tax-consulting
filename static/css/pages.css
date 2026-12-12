@@ -415,3 +415,20 @@ a.service-card:hover {
   footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 .inline-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ----- Google reviews (filled in by js/main.js from /api/reviews) ----- */
+.review-summary { color: var(--text); font-size: 17px; margin-bottom: 24px; }
+.review-stars { color: #8a5a00; letter-spacing: 2px; }
+.review-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; text-align: left; }
+.review-card {
+  flex: 1 1 300px; max-width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 22px; box-shadow: 0 3px 14px rgba(21, 35, 59, .06);
+}
+.review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.review-head img { width: 44px; height: 44px; border-radius: 50%; }
+.review-head a { display: block; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.review-head span, .review-source { font-size: 14px; color: var(--muted); }
+.review-text { color: var(--text); font-size: 15.5px; white-space: pre-line; }
+.review-source { margin: 12px 0 0; }
+.review-source a { display: inline-block; padding: 6px 0; text-decoration: underline; }
+.review-more { margin-top: 26px; }

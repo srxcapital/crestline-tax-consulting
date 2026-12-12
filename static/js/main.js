@@ -171,3 +171,49 @@ if (document.querySelector(".sc-services, .fit-line")) {
   document.fonts?.addEventListener?.("loadingdone", layoutFittingText);
   layoutFittingText();
 }
+
+// Google reviews: asked for only when the visitor gets near the section, and hidden if unavailable.
+const reviewBox = document.querySelector("[data-reviews]");
+if (reviewBox && "IntersectionObserver" in window) {
+  const make = (tag, props = {}, ...kids) => {
+    const el = Object.assign(document.createElement(tag), props);
+    el.append(...kids);
+    return el;
+  };
+  const link = (href, text) => make("a", { href, target: "_blank", rel: "noopener" }, text);
+  const stars = (n) => {
+    const el = make("span", { className: "review-stars" }, "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n)));
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", `${n} out of 5 stars`);
+    return el;
+  };
+  const isGoogle = (u) => /^https:\/\/([\w-]+\.)*(google\.com|googleusercontent\.com)\//.test(u || "");
+
+  const showReviews = async () => {
+    const res = await fetch("/api/reviews");
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = data.reviews.filter((r) => r.text && r.author);
+    if (!list.length) return;
+    reviewBox.querySelector("[data-review-summary]").append(
+      stars(data.rating), ` ${data.rating.toFixed(1)} from ${data.count} reviews on Google Maps, shown by relevance`);
+    reviewBox.querySelector("[data-review-grid]").append(...list.map((r) => {
+      const who = make("div", {}, isGoogle(r.authorUrl) ? link(r.authorUrl, r.author) : r.author, make("span", {}, r.when || ""));
+      const head = make("div", { className: "review-head" });
+      if (isGoogle(r.photo)) head.append(make("img", { src: r.photo, alt: "", width: 44, height: 44, loading: "lazy", referrerPolicy: "no-referrer" }));
+      head.append(who);
+      const source = make("p", { className: "review-source" }, isGoogle(r.url) ? link(r.url, "Google Maps") : "Google Maps");
+      return make("article", { className: "review-card" }, head, stars(r.rating), make("p", { className: "review-text" }, r.text), source);
+    }));
+    if (isGoogle(data.url)) reviewBox.querySelector("[data-review-link]").href = data.url;
+    reviewBox.hidden = false;
+  };
+
+  // The section starts hidden, so watch the one just above it.
+  const watcher = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    showReviews().catch(() => {});
+  }, { rootMargin: "300px" });
+  watcher.observe(reviewBox.previousElementSibling);
+}

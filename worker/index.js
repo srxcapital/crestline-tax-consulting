@@ -1,6 +1,7 @@
-// Runs on Cloudflare for two paths only (see run_worker_first in wrangler.jsonc):
+// Runs on Cloudflare for three paths only (see run_worker_first in wrangler.jsonc):
 //   /contact/thanks/   emails the contact form to us
 //   /assets/video/*    answers partial ("Range") requests, which iPhones and Safari need to play video
+//   /api/reviews       fetches our current Google reviews (needs the GOOGLE_PLACES_KEY secret)
 // Every other page is served directly as a static file.
 
 const TO = "sumit@crestlinetax.com";
@@ -37,9 +38,50 @@ async function video(request, env) {
   return new Response(data.slice(start, end + 1), { status: 206, headers });
 }
 
+const PLACE_ID = "ChIJ_6rs7GoP9YgRCc-kKz_iFSM"; // Crestline's Google listing
+
+// Google's terms don't allow storing reviews, so each request asks Google and nothing is cached.
+async function reviews(request, env) {
+  const reply = (body, status = 200) =>
+    Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  if (request.method !== "GET") return reply({ error: "method" }, 405);
+  // Keep other sites and simple bots from using up the free monthly allowance.
+  if (request.headers.get("Sec-Fetch-Site") !== "same-origin") return reply({ error: "origin" }, 403);
+  if (!env.GOOGLE_PLACES_KEY) return reply({ error: "not set up" }, 503);
+  try {
+    const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=en`, {
+      headers: {
+        "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY,
+        "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews",
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const p = await res.json();
+    return reply({
+      rating: p.rating,
+      count: p.userRatingCount,
+      url: p.googleMapsUri,
+      reviews: (p.reviews || []).map((r) => ({
+        author: r.authorAttribution?.displayName,
+        authorUrl: r.authorAttribution?.uri,
+        photo: r.authorAttribution?.photoUri,
+        rating: r.rating,
+        when: r.relativePublishTimeDescription,
+        text: r.text?.text || r.originalText?.text || "",
+        url: r.googleMapsUri,
+      })),
+    });
+  } catch (e) {
+    console.error("google reviews failed", e.message);
+    return reply({ error: "unavailable" }, 502);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/reviews") return reviews(request, env);
     if (url.pathname.startsWith("/assets/video/")) return video(request, env);
     if (request.method !== "POST") return env.ASSETS.fetch(request);
 
