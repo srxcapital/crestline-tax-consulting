@@ -360,3 +360,6 @@ a.service-card:hover {
 .video-card { margin: 8px 0 36px; }
 .video-vertical { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #0d2440; box-shadow: 0 14px 34px rgba(13, 36, 64, .2); }
 .video-card figcaption { margin-top: 12px; max-width: 520px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+/* Buttons inside articles keep their own text color */
+.prose a.btn-primary { color: #fff; text-decoration: none; }
