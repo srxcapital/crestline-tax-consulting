@@ -85,13 +85,23 @@
 .hero2-item + .hero2-item { border-left: 1px solid rgba(255,255,255,.22); }
 .hero2-item svg { width: 56px; height: 56px; color: #5fae69; flex-shrink: 0; }
 .hero2-item p { font-family: "DM Sans", sans-serif; font-size: clamp(16px, 1.45vw, 20px); font-weight: 600; line-height: 1.3; color: #fff; }
+/* Tablet: photo stays beside the text. */
 @media (max-width: 1024px) {
-  .hero2-grid { grid-template-columns: 1fr; gap: 0; }
-  .hero2-copy { padding-bottom: 8px; text-align: left; }
-  .hero2-photo { justify-content: center; }
-  .hero2-photo img { max-width: 420px; }
-  .hero2-strip { grid-template-columns: 1fr; gap: 14px; padding: 22px 0 30px; }
-  .hero2-item { justify-content: flex-start; padding: 6px 0; }
+  .hero2-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+  .hero2-item { gap: 12px; padding: 6px 12px; }
+  .hero2-item svg { width: 40px; height: 40px; }
+}
+/* Phone: text, button and benefits run together; the photo closes the section. */
+@media (max-width: 640px) {
+  .hero2 { display: flex; flex-direction: column; }
+  .hero2-grid { display: contents; }
+  .hero2-copy, .hero2-photo { width: var(--container); margin: 0 auto; }
+  .hero2-copy { padding-bottom: 8px; }
+  .hero2-strip { order: 1; grid-template-columns: 1fr; gap: 14px; padding: 22px 0 10px; }
+  .hero2-photo { order: 2; justify-content: center; }
+  .hero2-photo img { max-width: 340px; }
+  .hero2-swoosh { order: 3; }
+  .hero2-item { justify-content: flex-start; gap: 18px; padding: 6px 0; }
   .hero2-item + .hero2-item { border-left: 0; border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px; }
   .hero2-item br { display: none; }
 }
