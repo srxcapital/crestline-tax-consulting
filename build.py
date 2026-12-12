@@ -22,7 +22,7 @@ SITE = "https://crestlinetax.com"
 NAME = "Crestline Tax & Accounting"
 PHONE_DISPLAY, PHONE_TEL, PHONE_INTL = "(804) 301-4498", "8043014498", "+1-804-301-4498"
 EMAIL = "sumit@crestlinetax.com"
-GA_ID = ""  # Google Analytics measurement ID (G-...); leave empty to turn analytics off
+GA_ID = "G-RKVP145DMM"  # Google Analytics measurement ID (G-...); leave empty to turn analytics off
 BOOKING = "https://cal.com/crestlinetax/crestline-tax-accounting"
 STREET, CITY, REGION, ZIP = "5600 Roswell Road, Building C", "Sandy Springs", "GA", "30342"
 # Add your profile URLs here when ready (Google Business Profile, LinkedIn, Facebook...).
@@ -61,7 +61,7 @@ def analytics():
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
-    if (/(^|\\.)crestlinetax\\.com$/.test(location.hostname)) {{ gtag("js", new Date()); gtag("config", "{GA_ID}"); }}
+    if (/(^|\\.)crestlinetax\\.com$/.test(location.hostname)) {{ gtag("js", new Date()); gtag("config", "{GA_ID}", {{ allow_google_signals: false, allow_ad_personalization_signals: false }}); }}
   </script>
   <script defer src="{asset("/js/analytics.js")}"></script>"""
 
