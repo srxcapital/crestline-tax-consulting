@@ -8,6 +8,7 @@ SEO tags and structured data, and writes the finished site to public/.
 Usage:  python3 build.py        (then upload the public/ folder to Netlify)
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -21,6 +22,7 @@ SITE = "https://crestlinetax.com"
 NAME = "Crestline Tax & Accounting"
 PHONE_DISPLAY, PHONE_TEL, PHONE_INTL = "(804) 301-4498", "8043014498", "+1-804-301-4498"
 EMAIL = "sumit@crestlinetax.com"
+GA_ID = ""  # Google Analytics measurement ID (G-...); leave empty to turn analytics off
 BOOKING = "https://cal.com/crestlinetax/crestline-tax-accounting"
 STREET, CITY, REGION, ZIP = "5600 Roswell Road, Building C", "Sandy Springs", "GA", "30342"
 # Add your profile URLs here when ready (Google Business Profile, LinkedIn, Facebook...).
@@ -42,6 +44,27 @@ SERVICES = [  # (url slug, menu label)
     ("business-formation-s-corp", "Business Formation & S-Corp"),
     ("cost-segregation", "Cost Segregation"),
 ]
+
+def asset(path):
+    """File URL with a version tag, so browsers fetch the new copy whenever the file changes."""
+    return f"{path}?v={hashlib.md5((STATIC / path.lstrip('/')).read_bytes()).hexdigest()[:8]}"
+
+
+LOGO = (f'<img src="/assets/images/crestline-logo.webp" alt="{html.escape(NAME)}" width="560" height="150"')
+
+
+def analytics():
+    """Google tag plus our click and form tracking (static/js/analytics.js)."""
+    if not GA_ID:
+        return ""
+    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    if (/(^|\\.)crestlinetax\\.com$/.test(location.hostname)) {{ gtag("js", new Date()); gtag("config", "{GA_ID}"); }}
+  </script>
+  <script defer src="{asset("/js/analytics.js")}"></script>"""
+
 
 FONTS = ("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;"
          "9..40,600;9..40,700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@600;700"
@@ -85,7 +108,7 @@ def header(nav):
 <header class="topbar">
   <div class="container navbar">
     <a class="brand" href="/" aria-label="{html.escape(NAME)} home">
-      <img src="/assets/images/crestline-logo.png" alt="{html.escape(NAME)}" width="700" height="188" />
+      {LOGO} />
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       {link("/", "Home", "home")}
@@ -105,8 +128,8 @@ def header(nav):
     <div class="nav-actions">
       <a class="phone-link" href="tel:{PHONE_TEL}">{svg("phone")}{PHONE_DISPLAY}</a>
       {book_button()}
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="navLinks">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
@@ -132,20 +155,20 @@ def footer():
     socials = ""
     if SOCIAL:
         icons = "".join(social_button(n, u) for n, u in SOCIAL.items())
-        socials = f'<div class="footer-follow"><h4>Follow Us</h4><div class="socials">{icons}</div></div>'
+        socials = f'<div class="footer-follow"><h2 class="footer-h">Follow Us</h2><div class="socials">{icons}</div></div>'
     year = datetime.date.today().year
     return f"""<footer>
   <div class="footer-main">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="/assets/images/crestline-logo.png" alt="{html.escape(NAME)}" width="700" height="188" loading="lazy" />
+        {LOGO} loading="lazy" />
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         {svc_links}
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <a href="/about/">About Us</a>
         <a href="/services/">All Services</a>
         <a href="/resources/">Tax Resources</a>
@@ -153,7 +176,7 @@ def footer():
         <a href="/contact/">Contact</a>
       </div>
       <div class="footer-col">
-        <h4>Contact Us</h4>
+        <h2 class="footer-h">Contact Us</h2>
         <div class="contact-item">{svg("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div>
         <div class="contact-item">{svg("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
         <div class="contact-item">{svg("pin")}<span>{STREET}<br />{CITY}, {REGION}&nbsp;{ZIP}</span></div>
@@ -170,6 +193,16 @@ def footer():
     </div>
   </div>
 </footer>"""
+
+
+def mobile_bar(path):
+    """Call and Book buttons that stay at the bottom of the screen on phones."""
+    if path == "/links/":
+        return ""
+    return f"""<div class="mobile-bar" role="region" aria-label="Contact Crestline">
+  <a class="btn btn-outline" href="tel:{PHONE_TEL}">{svg("phone")}Call</a>
+  {book_button("Book free consultation")}
+</div>"""
 
 
 def business_schema():
@@ -258,13 +291,13 @@ def render(meta, body):
                          for s, l in SERVICES if f"/services/{s}/" != path)
         body = body.replace("{{sidebar}}", f"""<aside class="sidebar">
   <div class="side-card dark">
-    <h3>Talk to a tax professional</h3>
+    <h2 class="side-h">Talk to a tax professional</h2>
     <p>Book a consultation to review your situation and options.</p>
     {book_button("Book an Appointment")}
     <a class="phone" href="tel:{PHONE_TEL}">or call {PHONE_DISPLAY}</a>
   </div>
   <div class="side-card">
-    <h3>Other services</h3>
+    <h2 class="side-h">Other services</h2>
     <ul>{others}</ul>
   </div>
 </aside>""")
@@ -328,8 +361,9 @@ def render(meta, body):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{FONTS}" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="{asset("/css/styles.css")}" />
+  <link rel="stylesheet" href="{asset("/css/pages.css")}" />
+  {analytics()}
   <script type="application/ld+json">
 {schema}
   </script>
@@ -340,7 +374,8 @@ def render(meta, body):
 {body}
 </main>
 {footer()}
-<script src="/js/main.js"></script>
+{mobile_bar(path)}
+<script src="{asset("/js/main.js")}"></script>
 </body>
 </html>
 """
@@ -350,6 +385,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(STATIC, OUT)
+    card = OUT / "save-contact.html"
+    text = card.read_text(encoding="utf-8").replace("<!--analytics-->", analytics())
+    text = re.sub(r'"/?((?:css|js)/[\w.]+)(?:\?v=\w+)?"', lambda m: f'"{asset("/" + m.group(1))}"', text)
+    card.write_text(text, encoding="utf-8")
     today = datetime.date.today().isoformat()
     urls = []
     for f in sorted(CONTENT.rglob("*.html")):

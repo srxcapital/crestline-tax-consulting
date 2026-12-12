@@ -826,7 +826,7 @@
       text-align: left;
     }
 
-    .footer-col h4 {
+    .footer-col .footer-h {
       font-family: "Montserrat", "DM Sans", sans-serif;
       font-size: 14px;
       font-weight: 700;
@@ -874,7 +874,7 @@
       margin-top: 10px;
     }
 
-    .footer-follow h4 {
+    .footer-follow .footer-h {
       margin-bottom: 8px;
     }
 
@@ -1975,3 +1975,9 @@
         font-size: 13px;
       }
     }
+
+    /* Accessibility on the digital card page (it loads only this stylesheet) */
+    .sc-tagline .dot, .sc-tagline .savings { color: #177d2f; }
+    .save-contact :focus-visible { outline: 3px solid #2f6b4f; outline-offset: 3px; }
+    .topbar .nav-actions .btn { font-size: 12.5px; min-height: 44px; }
+    .menu-toggle { width: 46px; height: 46px; }

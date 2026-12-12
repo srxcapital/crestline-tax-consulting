@@ -1,8 +1,12 @@
 const toggle = document.getElementById("menuToggle");
 const links = document.getElementById("navLinks");
 toggle?.addEventListener("click", () => {
-  links.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(links.classList.toggle("open")));
 });
+function closeMenu() {
+  links?.classList.remove("open");
+  toggle?.setAttribute("aria-expanded", "false");
+}
 
 function closeNavDropdowns() {
   document.querySelectorAll(".nav-dropdown.open").forEach((dropdown) => {
@@ -24,9 +28,17 @@ document.querySelectorAll(".nav-dropdown-toggle").forEach((button) => {
   });
 });
 
-document.addEventListener("click", closeNavDropdowns);
+document.addEventListener("click", (event) => {
+  closeNavDropdowns();
+  if (!event.target.closest(".topbar")) closeMenu();
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeNavDropdowns();
+  if (event.key !== "Escape") return;
+  closeNavDropdowns();
+  if (links?.classList.contains("open")) {
+    closeMenu();
+    toggle.focus();
+  }
 });
 
 const fitProbe = document.createElement("span");
