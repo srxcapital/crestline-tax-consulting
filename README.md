@@ -14,7 +14,7 @@ A 15-page version of crestlinetax.com that keeps your current design and adds wh
 ## Before you go live: fill these in
 
 1. **About page** (`content/about.html`): replace the yellow `[EDIT: …]` boxes with your story, title, credentials and bio, and add your photo. The yellow boxes are visible on the page until you replace them.
-2. **Stats** on the Home and About pages ("1,200+ clients", "10+ years"): confirm they're accurate, or edit them.
+2. **Stats** on the Home and About pages ("10+ years"): confirm they're accurate, or edit them.
 3. **Social profiles**: add your URLs to the `SOCIAL` list near the top of `build.py`. The footer icons appear only once at least one URL is added.
 
 Then run `python3 build.py`.
