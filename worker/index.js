@@ -4,6 +4,8 @@
 //   /api/reviews       fetches our current Google reviews (needs the GOOGLE_PLACES_KEY secret)
 // Every other page is served directly as a static file.
 
+import { DurableObject } from "cloudflare:workers";
+
 const TO = "sumit@crestlinetax.com";
 const FROM = { email: "website@crestlinetax.com", name: "Crestline website" };
 
@@ -40,6 +42,32 @@ async function video(request, env) {
 
 const PLACE_ID = "ChIJ_6rs7GoP9YgRCc-kKz_iFSM"; // Crestline's Google listing
 
+// Google gives 1,000 free review lookups a month and charges after that. Their own daily limit
+// can't be changed on our account, so we count lookups here and stop well before the free ones run out.
+const LOOKUPS_PER_DAY = 30;
+const LOOKUPS_PER_MONTH = 900;
+
+export class LookupCounter extends DurableObject {
+  // True if one more lookup is allowed (and counts it). Days and months follow Google's billing clock.
+  take() {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+    const month = day.slice(0, 7);
+    const kv = this.ctx.storage.kv;
+    const was = kv.get("count") || {};
+    const now = {
+      day,
+      month,
+      today: was.day === day ? was.today : 0,
+      thisMonth: was.month === month ? was.thisMonth : 0,
+    };
+    if (now.today >= LOOKUPS_PER_DAY || now.thisMonth >= LOOKUPS_PER_MONTH) return false;
+    now.today++;
+    now.thisMonth++;
+    kv.put("count", now);
+    return true;
+  }
+}
+
 // Google's terms don't allow storing reviews, so each request asks Google and nothing is cached.
 async function reviews(request, env) {
   const reply = (body, status = 200) =>
@@ -49,6 +77,7 @@ async function reviews(request, env) {
   if (request.headers.get("Sec-Fetch-Site") !== "same-origin") return reply({ error: "origin" }, 403);
   if (!env.GOOGLE_PLACES_KEY) return reply({ error: "not set up" }, 503);
   try {
+    if (!(await env.LOOKUPS.getByName("google-reviews").take())) return reply({ error: "limit reached" }, 429);
     const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=en`, {
       headers: {
         "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY,
