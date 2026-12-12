@@ -5,7 +5,7 @@ Each file in content/ is one page: a JSON settings block at the top, then the
 page's main HTML. This script wraps every page in the shared header, footer,
 SEO tags and structured data, and writes the finished site to public/.
 
-Usage:  python3 build.py        (then upload the public/ folder to Netlify)
+Usage:  python3 build.py        (wrangler deploy runs this, then uploads public/)
 """
 import datetime
 import hashlib
@@ -413,7 +413,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"\n{len(urls)} pages in sitemap. Upload the 'public' folder to Netlify.")
+    print(f"\n{len(urls)} pages in sitemap. Publish with: npx wrangler deploy")
 
 
 if __name__ == "__main__":

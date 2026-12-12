@@ -4,6 +4,7 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "routes": [{ "pattern": "crestlinetax.com/*", "zone_name": "crestlinetax.com" }],
   "build": { "command": "python3 build.py" },
   "assets": {
     "directory": "./public",

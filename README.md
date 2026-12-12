@@ -19,13 +19,17 @@ A 15-page version of crestlinetax.com that keeps your current design and adds wh
 
 Then run `python3 build.py`.
 
-## How to publish (Netlify, your current host)
+## How to publish (Cloudflare)
 
-1. Log in to app.netlify.com and open your crestlinetax.com site.
-2. Go to **Deploys**, then drag the **`public`** folder onto the upload area.
-3. Open the live site and click through a few pages.
+The site runs on Cloudflare's free plan as a Worker named `crestline-tax` (settings in `wrangler.jsonc`). Publish with:
 
-The contact form uses **Netlify Forms**, so it works automatically on Netlify. Submissions appear under **Forms** in your Netlify dashboard. Set up email notifications under **Site configuration → Notifications → Form submission notifications**.
+    npx wrangler deploy
+
+This runs `build.py` and uploads `public/`. DNS is also at Cloudflare; the domain itself is still registered at GoDaddy.
+
+- **Contact form**: `worker/index.js` emails each message to sumit@crestlinetax.com from website@crestlinetax.com.
+- **Google reviews**: the home page section appears once the `GOOGLE_PLACES_KEY` secret is set on the Worker.
+- **www and http** forward to https://crestlinetax.com (Cloudflare redirect rule and "Always Use HTTPS").
 
 ## After launch: get found on Google
 
