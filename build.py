@@ -172,8 +172,12 @@ def footer():
         <a href="/about/">About Us</a>
         <a href="/services/">All Services</a>
         <a href="/resources/">Tax Resources</a>
-        <a href="/areas/">Areas We Serve</a>
         <a href="/contact/">Contact</a>
+        <a href="/areas/">Areas We Serve</a>
+        <a href="/areas/atlanta/">Atlanta Tax Help</a>
+        <a href="/areas/dunwoody/">Dunwoody Tax Help</a>
+        <a href="/areas/roswell/">Roswell Tax Help</a>
+        <a href="/areas/alpharetta/">Alpharetta Tax Help</a>
       </div>
       <div class="footer-col">
         <h2 class="footer-h">Contact Us</h2>
